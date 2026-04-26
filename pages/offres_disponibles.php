@@ -16,7 +16,7 @@ $f_fruit = intval($_GET['fruit'] ?? 0);
 $f_gouv  = intval($_GET['gouv'] ?? 0);
 $f_sort  = $_GET['sort'] ?? 'date';
 
-$where = "o.date_limite >= CURDATE()";
+$where = "(o.date_limite >= CURDATE() OR o.date_limite = '0000-00-00' OR o.date_limite IS NULL)";
 $params = [];
 $types  = "";
 

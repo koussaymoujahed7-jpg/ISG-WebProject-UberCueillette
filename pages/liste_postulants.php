@@ -120,7 +120,7 @@ include '../php/header.php';
             </div>
             <div class="postulant-actions">
                 <?php
-                $dec = $p['decision'] ?? 'en cours';
+                $dec = $p['decision'] ?: 'en cours';
                 if ($dec === 'en cours'): ?>
                 <form method="POST" style="display:flex;gap:0.4rem">
                     <input type="hidden" name="id_candidature" value="<?php echo $p['id_candidature']; ?>">

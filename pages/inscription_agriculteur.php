@@ -41,13 +41,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = 'Ce pseudo est déjà utilisé.';
         } else {
             $stmt->close();
-            $stmt = $conn->prepare("INSERT INTO agriculteur (nom, prenom, CIN, email, adresse, pseudo, password) VALUES (?,?,?,?,?,?,?)");
-            $stmt->bind_param("sssssss", $data['nom'], $data['prenom'], $data['CIN'], $data['email'], $data['adresse'], $data['pseudo'], $data['password']);
-            if ($stmt->execute()) {
-                $success = 'Inscription réussie ! Vous pouvez maintenant vous connecter.';
-                $data = [];
+            $stmt = $conn->prepare("SELECT id_agriculteur FROM agriculteur WHERE CIN = ?");
+            $stmt->bind_param("s", $data['CIN']);
+            $stmt->execute();
+            $stmt->store_result();
+            if ($stmt->num_rows > 0) {
+                $error = 'Ce CIN est déjà utilisé.';
             } else {
-                $error = 'Erreur lors de l\'inscription : ' . $conn->error;
+                $stmt->close();
+                $stmt = $conn->prepare("INSERT INTO agriculteur (nom, prenom, CIN, email, adresse, pseudo, password) VALUES (?,?,?,?,?,?,?)");
+                $stmt->bind_param("sssssss", $data['nom'], $data['prenom'], $data['CIN'], $data['email'], $data['adresse'], $data['pseudo'], $data['password']);
+                if ($stmt->execute()) {
+                    $success = 'Inscription réussie ! Vous pouvez maintenant vous connecter.';
+                    $data = [];
+                } else {
+                    $error = 'Erreur lors de l\'inscription : ' . $conn->error;
+                }
             }
         }
         $stmt->close();

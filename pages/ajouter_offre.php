@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $id_agri = $_SESSION['user_id'];
         $stmt = $conn->prepare("INSERT INTO offre (id_type_fruit, id_gouvernorat, adresse, date_debut, date_fin, nombre_ouvriers, prix_journee, date_limite, id_agriculteur) VALUES (?,?,?,?,?,?,?,?,?)");
-        $stmt->bind_param("iisssiidi", $data['id_type_fruit'], $data['id_gouvernorat'], $data['adresse'], $data['date_debut'], $data['date_fin'], $data['nombre_ouvriers'], $data['prix_journee'], $data['date_limite'], $id_agri);
+        $stmt->bind_param("iisssidsi", $data['id_type_fruit'], $data['id_gouvernorat'], $data['adresse'], $data['date_debut'], $data['date_fin'], $data['nombre_ouvriers'], $data['prix_journee'], $data['date_limite'], $id_agri);
         if ($stmt->execute()) {
             $success = 'Offre publiée avec succès !';
             $data = [];
